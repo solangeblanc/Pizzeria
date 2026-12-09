@@ -1,0 +1,943 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://unpkg.com; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://images.unsplash.com;"
+    />
+    <title>TuttiPizzas — Pizzería Artesanal &amp; Eventos</title>
+    <link rel="icon" type="image/png" href="./assets/logo.png" />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Bootstrap 5.3 CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+      crossorigin="anonymous"
+    />
+
+    <!-- Estilos personalizados -->
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Navbar fijo -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top tp-navbar">
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2 fw-bold" href="#inicio">
+          <img
+            src="./assets/logo.png"
+            alt="Logo TuttiPizzas"
+            class="tp-nav-logo rounded-circle"
+          />
+          <span>TuttiPizzas</span>
+        </a>
+
+        <div class="d-flex align-items-center gap-2 order-lg-3">
+          <!-- Botón Cuenta -->
+          <button
+            type="button"
+            id="accountNavBtn"
+            class="btn btn-outline-light btn-sm rounded-pill px-3 d-flex align-items-center gap-2"
+            data-bs-toggle="modal"
+            data-bs-target="#authModal"
+          >
+            <i data-lucide="user" class="tp-icon-sm"></i>
+            <span id="accountNavLabel">Ingresar</span>
+          </button>
+
+          <!-- Botón Carrito -->
+          <button
+            type="button"
+            class="btn tp-btn-primary btn-sm rounded-pill px-3 d-flex align-items-center gap-2 position-relative"
+            data-bs-toggle="offcanvas"
+            data-bs-target="#cartOffcanvas"
+            aria-controls="cartOffcanvas"
+          >
+            <i data-lucide="shopping-bag" class="tp-icon-sm"></i>
+            <span class="d-none d-sm-inline">Pedido</span>
+            <span id="cartBadge" class="badge rounded-pill bg-warning text-dark fw-bold">0</span>
+          </button>
+
+          <button
+            class="navbar-toggler border-0 ms-1"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#navbarMain"
+            aria-controls="navbarMain"
+            aria-expanded="false"
+            aria-label="Abrir navegación"
+          >
+            <span class="navbar-toggler-icon"></span>
+          </button>
+        </div>
+
+        <div class="collapse navbar-collapse order-lg-2" id="navbarMain">
+          <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-1">
+            <li class="nav-item">
+              <a class="nav-link" href="#inicio">Inicio</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#nosotros">Nosotros</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#carta">La Carta</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#proceso">Masa &amp; Horno</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#eventos">Eventos</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#faq">FAQ</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero con Carrusel -->
+    <header id="inicio" class="tp-hero py-5">
+      <div class="container py-lg-4">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-6">
+            <span class="tp-eyebrow">Fermentación lenta 48h · Horno de barro</span>
+            <h1 class="display-4 fw-bold tp-display-font mt-2 mb-3">
+              Una fiesta de sabores en cada porción.
+            </h1>
+            <p class="lead tp-muted mb-4">
+              Masa madre hidratada, tomates cherry, aceitunas negras, albahaca fresca y postres
+              artesanales. Armá tu pedido online y seguilo desde tu cuenta.
+            </p>
+            <div class="d-flex flex-wrap gap-3">
+              <a href="#carta" class="btn tp-btn-primary btn-lg rounded-pill px-4">
+                Explorar carta
+              </a>
+              <a href="#eventos" class="btn btn-outline-dark btn-lg rounded-pill px-4">
+                Ver eventos
+              </a>
+            </div>
+
+            <div class="row g-3 mt-4 pt-3 border-top border-dark-subtle">
+              <div class="col-4">
+                <strong class="d-block fs-5">48 hs</strong>
+                <small class="tp-muted">Maduración en frío</small>
+              </div>
+              <div class="col-4">
+                <strong class="d-block fs-5">450 °C</strong>
+                <small class="tp-muted">Cocción a leña</small>
+              </div>
+              <div class="col-4">
+                <strong class="d-block fs-5">35 min</strong>
+                <small class="tp-muted">Envío promedio</small>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-6">
+            <div class="tp-hero-card p-3 rounded-4 shadow-lg bg-white">
+              <div id="heroCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="4200">
+                <div class="carousel-indicators mb-2">
+                  <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+                  <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+                  <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+                </div>
+
+                <div class="carousel-inner rounded-3 overflow-hidden">
+                  <div class="carousel-item active">
+                    <img
+                      src="./assets/albahaca.jpeg"
+                      alt="Pizza artesanal con tomates cherry y albahaca sobre tabla"
+                      class="d-block w-100 tp-hero-img"
+                    />
+                    <div class="tp-carousel-caption p-3 text-white">
+                      <span class="badge tp-badge-basil mb-1">Recién salida</span>
+                      <div class="d-flex justify-content-between align-items-baseline">
+                        <h2 class="h5 mb-0 fw-bold">Cherry &amp; Basilico</h2>
+                        <span class="fw-bold fs-6 text-warning">$12.900</span>
+                      </div>
+                      <small class="text-white-50">Cherry amarillos y rojos, fior di latte y albahaca</small>
+                    </div>
+                  </div>
+
+                  <div class="carousel-item">
+                    <img
+                      src="./assets/aceitunasNegra.jpg"
+                      alt="Pizza con aceitunas negras y hojas de albahaca fresca"
+                      class="d-block w-100 tp-hero-img"
+                    />
+                    <div class="tp-carousel-caption p-3 text-white">
+                      <span class="badge bg-warning text-dark mb-1">Clásica de la casa</span>
+                      <div class="d-flex justify-content-between align-items-baseline">
+                        <h2 class="h5 mb-0 fw-bold">Oliva Nera &amp; Albahaca</h2>
+                        <span class="fw-bold fs-6 text-warning">$12.400</span>
+                      </div>
+                      <small class="text-white-50">Masa dorada con aceitunas negras y albahaca</small>
+                    </div>
+                  </div>
+
+                  <div class="carousel-item">
+                    <img
+                      src="./assets/volcan.jpg"
+                      alt="Volcán de chocolate tibio con frutillas para eventos"
+                      class="d-block w-100 tp-hero-img"
+                    />
+                    <div class="tp-carousel-caption p-3 text-white">
+                      <span class="badge bg-danger mb-1">Mesa dulce &amp; Eventos</span>
+                      <div class="d-flex justify-content-between align-items-baseline">
+                        <h2 class="h5 mb-0 fw-bold">Catering &amp; Postres Tibios</h2>
+                        <span class="fw-bold fs-6 text-warning">10 a 60 pers.</span>
+                      </div>
+                      <small class="text-white-50">Pizzas artesanales y volcán de chocolate para reuniones</small>
+                    </div>
+                  </div>
+                </div>
+
+                <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+                  <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                  <span class="visually-hidden">Anterior</span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+                  <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                  <span class="visually-hidden">Siguiente</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Sección Sobre Nosotros -->
+    <section id="nosotros" class="py-5 bg-white border-top border-bottom">
+      <div class="container py-lg-3">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-5 position-relative text-center">
+            <img
+              src="./assets/pizzero1.jpg"
+              alt="Maestro pizzero de TuttiPizzas preparando pizzas artesanales"
+              class="img-fluid rounded-4 shadow tp-about-img"
+            />
+            <img
+              src="./assets/chef1.jpg"
+              alt="Sello maestro pizzero TuttiPizzas"
+              class="tp-about-badge rounded-circle shadow bg-white p-1"
+            />
+          </div>
+
+          <div class="col-lg-7">
+            <span class="tp-eyebrow">Sobre Nosotros</span>
+            <h2 class="tp-display-font fw-bold mt-1 mb-3">
+              Tradición italiana con alma de barrio y mesa compartida
+            </h2>
+            <p class="tp-muted mb-3">
+              <strong>TuttiPizzas</strong> nació de una idea simple: hacer la pizza que nos gusta
+              comer en familia, sin apuros y con ingredientes nobles. Amasamos todos los días con
+              harinas seleccionadas, dejamos reposar los bollos 48 horas en frío y horneamos a
+              piedra viva.
+            </p>
+            <p class="tp-muted mb-4">
+              Ya sea para pedir desde casa o para celebrar un evento con amigos, cada pizza sale
+              estirada a mano en el momento, con bordes aireados, salsa de tomate natural y
+              postres caseros hechos en nuestra cocina.
+            </p>
+
+            <div class="row g-3">
+              <div class="col-sm-4">
+                <div class="p-3 rounded-3 tp-soft-box h-100">
+                  <strong class="d-block text-danger fs-5">100%</strong>
+                  <span class="small fw-semibold">Estirada a mano</span>
+                </div>
+              </div>
+              <div class="col-sm-4">
+                <div class="p-3 rounded-3 tp-soft-box h-100">
+                  <strong class="d-block text-danger fs-5">+15</strong>
+                  <span class="small fw-semibold">Años de oficio</span>
+                </div>
+              </div>
+              <div class="col-sm-4">
+                <div class="p-3 rounded-3 tp-soft-box h-100">
+                  <strong class="d-block text-danger fs-5">4.9 ★</strong>
+                  <span class="small fw-semibold">Valoración clientes</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Catálogo / Carta con filtros, buscador y notas -->
+    <section id="carta" class="py-5">
+      <div class="container">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3 mb-4">
+          <div>
+            <span class="tp-eyebrow">Nuestra Carta</span>
+            <h2 class="tp-display-font fw-bold mb-0">Elegí tus favoritas</h2>
+          </div>
+
+          <div class="d-flex flex-wrap gap-2 align-items-center">
+            <div class="input-group input-group-sm tp-search-box">
+              <span class="input-group-text bg-white border-end-0">
+                <i data-lucide="search" class="tp-icon-sm"></i>
+              </span>
+              <input
+                type="search"
+                id="searchInput"
+                class="form-control border-start-0"
+                placeholder="Buscar pizza o ingrediente..."
+                maxlength="40"
+                aria-label="Buscar en la carta"
+              />
+            </div>
+
+            <select id="sortSelect" class="form-select form-select-sm w-auto" aria-label="Ordenar por">
+              <option value="featured">Destacadas</option>
+              <option value="price-asc">Menor precio</option>
+              <option value="price-desc">Mayor precio</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Filtros por categoría -->
+        <div class="d-flex flex-wrap gap-2 mb-4" role="group" aria-label="Filtrar categorías">
+          <button type="button" class="btn btn-sm rounded-pill tp-filter-btn active" data-category="all">
+            Todas
+          </button>
+          <button type="button" class="btn btn-sm rounded-pill tp-filter-btn" data-category="clasicas">
+            Clásicas
+          </button>
+          <button type="button" class="btn btn-sm rounded-pill tp-filter-btn" data-category="especiales">
+            Especiales
+          </button>
+          <button type="button" class="btn btn-sm rounded-pill tp-filter-btn" data-category="veggie">
+            Vegetarianas
+          </button>
+          <button type="button" class="btn btn-sm rounded-pill tp-filter-btn" data-category="postres">
+            Postres &amp; Copas
+          </button>
+        </div>
+
+        <!-- Grilla dinámica de productos -->
+        <div id="menuGrid" class="row g-4"></div>
+      </div>
+    </section>
+
+    <!-- Proceso artesanal con fondo mantel.jpg -->
+    <section
+      id="proceso"
+      class="py-5 tp-section-mantel"
+      style="background-image: linear-gradient(rgba(22, 15, 13, 0.58), rgba(22, 15, 13, 0.68)), url('./assets/mantel.jpg'); background-repeat: repeat; background-size: auto, 220px;"
+    >
+      <div class="container position-relative">
+        <div class="text-center max-w-600 mx-auto mb-5">
+          <span class="tp-eyebrow tp-eyebrow-light">Calidad en cada paso</span>
+          <h2 class="tp-display-font fw-bold text-white">¿Por qué nuestra masa es distinta?</h2>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-md-4">
+            <div class="card h-100 border-0 shadow rounded-4 p-4 bg-white">
+              <div class="tp-feature-icon mb-3">
+                <i data-lucide="wheat"></i>
+              </div>
+              <h3 class="h5 fw-bold">Harina de fuerza &amp; masa madre</h3>
+              <p class="tp-muted small mb-0">
+                Fermentación controlada de 48 horas para lograr un borde aireado, liviano y con
+                sabor profundo.
+              </p>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="card h-100 border-0 shadow rounded-4 p-4 bg-white">
+              <div class="tp-feature-icon mb-3">
+                <i data-lucide="flame"></i>
+              </div>
+              <h3 class="h5 fw-bold">Horno de piedra a 450 °C</h3>
+              <p class="tp-muted small mb-0">
+                Cocción rápida que sella los ingredientes frescos y deja la base dorada y crujiente.
+              </p>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="card h-100 border-0 shadow rounded-4 p-4 bg-white">
+              <div class="tp-feature-icon mb-3">
+                <i data-lucide="shield-check"></i>
+              </div>
+              <h3 class="h5 fw-bold">Pedido trazable y seguro</h3>
+              <p class="tp-muted small mb-0">
+                Guardá tu carrito automáticamente, gestioná tu cuenta y revisá el historial de tus
+                órdenes cuando quieras.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección Eventos con fondo mantelcuadrille.jpg -->
+    <section
+      id="eventos"
+      class="py-5 tp-section-cuadrille"
+      style="background-image: linear-gradient(rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.65)), url('./assets/mantelcuadrille.jpg'); background-repeat: repeat; background-size: auto, 240px;"
+    >
+      <div class="container position-relative">
+        <div class="row align-items-center g-4 bg-white rounded-4 p-4 p-lg-5 shadow-lg border">
+          <div class="col-lg-5 text-center">
+            <img
+              src="./assets/volcan.jpg"
+              alt="Volcán de chocolate tibio para mesa dulce de eventos"
+              class="img-fluid rounded-4 tp-event-img shadow-sm"
+            />
+          </div>
+
+          <div class="col-lg-7">
+            <span class="tp-eyebrow">Catering &amp; Reuniones</span>
+            <h2 class="tp-display-font fw-bold mt-1 mb-3">
+              Llevamos el horno y el espíritu de trattoria a tu evento
+            </h2>
+            <p class="tp-muted mb-4">
+              Cumpleaños, reuniones de equipo, celebraciones familiares o tardes especiales. Nuestro
+              equipo prepara variedad de pizzas recién horneadas y postres tibios para compartir.
+            </p>
+
+            <div class="row g-3 mb-4">
+              <div class="col-sm-6">
+                <div class="p-3 rounded-3 bg-light h-100">
+                  <strong class="d-block small fw-bold">Mesas de 10 a 60 personas</strong>
+                  <small class="tp-muted">Combos de pizzas clásicas, especiales y veggie.</small>
+                </div>
+              </div>
+              <div class="col-sm-6">
+                <div class="p-3 rounded-3 bg-light h-100">
+                  <strong class="d-block small fw-bold">Mesa dulce incluida</strong>
+                  <small class="tp-muted">Volcán de chocolate tibio y copas artesanales.</small>
+                </div>
+              </div>
+            </div>
+
+            <form id="eventInquiryForm" class="row g-2" novalidate>
+              <div class="col-sm-4">
+                <input
+                  type="text"
+                  id="eventName"
+                  class="form-control form-control-sm"
+                  placeholder="Tu nombre"
+                  maxlength="50"
+                  required
+                />
+              </div>
+              <div class="col-sm-3">
+                <input
+                  type="number"
+                  id="eventGuests"
+                  class="form-control form-control-sm"
+                  placeholder="Invitados"
+                  min="5"
+                  max="200"
+                  required
+                />
+              </div>
+              <div class="col-sm-3">
+                <select id="eventType" class="form-select form-select-sm" aria-label="Tipo de evento">
+                  <option value="Cumpleaños">Cumpleaños</option>
+                  <option value="Reunión de equipo">Reunión de equipo</option>
+                  <option value="Celebración familiar">Celebración familiar</option>
+                </select>
+              </div>
+              <div class="col-sm-2 d-grid">
+                <button type="submit" class="btn tp-btn-primary btn-sm rounded-pill fw-semibold">
+                  Enviar
+                </button>
+              </div>
+            </form>
+            <div id="eventFeedback" class="small mt-2"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reseñas de clientes -->
+    <section id="resenas" class="py-5">
+      <div class="container">
+        <div class="text-center max-w-600 mx-auto mb-5">
+          <span class="tp-eyebrow">Comunidad TuttiPizzas</span>
+          <h2 class="tp-display-font fw-bold">Lo que dicen quienes ya pidieron</h2>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm rounded-4 p-4 bg-white">
+              <div class="text-warning small mb-2">★★★★★</div>
+              <p class="tp-muted small mb-3">
+                "La Cherry &amp; Basilico llegó caliente, con la masa súper aireada y las hojas
+                frescas. Poder repetir mi pedido desde el historial es comodísimo."
+              </p>
+              <strong class="small fw-bold">Camila Fernández · Palermo</strong>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm rounded-4 p-4 bg-white">
+              <div class="text-warning small mb-2">★★★★★</div>
+              <p class="tp-muted small mb-3">
+                "Contratamos el servicio para 25 personas y el volcán de chocolate fue el cierre
+                perfecto. Puntuales y con excelente atención."
+              </p>
+              <strong class="small fw-bold">Martín Pereyra · Belgrano</strong>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm rounded-4 p-4 bg-white">
+              <div class="text-warning small mb-2">★★★★★</div>
+              <p class="tp-muted small mb-3">
+                "Las opciones vegetarianas tienen muchísimo sabor y los cupones se aplican al toque.
+                Ya es nuestra pizzería fija de los viernes."
+              </p>
+              <strong class="small fw-bold">Lucía Benítez · Colegiales</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Preguntas Frecuentes (FAQ) y Locales -->
+    <section id="faq" class="py-5 bg-white border-top">
+      <div class="container">
+        <div class="row g-5">
+          <div class="col-lg-7">
+            <span class="tp-eyebrow">Preguntas Frecuentes</span>
+            <h2 class="tp-display-font fw-bold mb-4">Dudas habituales</h2>
+
+            <div class="accordion" id="faqAccordion">
+              <div class="accordion-item rounded-3 mb-2 border">
+                <h3 class="accordion-header">
+                  <button class="accordion-button fw-semibold rounded-3" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                    ¿Cómo funcionan los envíos y el envío gratis?
+                  </button>
+                </h3>
+                <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                  <div class="accordion-body small tp-muted">
+                    Contamos con delivery propio en cajas térmicas con un tiempo estimado de 35
+                    minutos. El envío es gratis en compras iguales o superiores a $25.000 (luego del
+                    descuento aplicado).
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-item rounded-3 mb-2 border">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed fw-semibold rounded-3" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                    ¿Puedo pedir sin algún ingrediente o dejar una nota?
+                  </button>
+                </h3>
+                <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                  <div class="accordion-body small tp-muted">
+                    Sí. En cada tarjeta de la carta podés escribir una nota antes de agregar al
+                    carrito (por ejemplo, "sin aceitunas" o "masa bien dorada") y se guarda junto con
+                    tu producto.
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-item rounded-3 border">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed fw-semibold rounded-3" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                    ¿Con cuánta anticipación conviene reservar eventos?
+                  </button>
+                </h3>
+                <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                  <div class="accordion-body small tp-muted">
+                    Recomendamos consultar con al menos 5 a 7 días de anticipación para coordinar
+                    variedades de pizzas, postres y cantidad de invitados.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-5" id="locales">
+            <span class="tp-eyebrow">Locales &amp; Horarios</span>
+            <h2 class="tp-display-font fw-bold mb-4">Visitános</h2>
+
+            <div class="d-flex flex-column gap-3">
+              <div class="p-3 rounded-4 tp-soft-box">
+                <div class="d-flex align-items-center gap-2 mb-1">
+                  <i data-lucide="map-pin" class="text-danger tp-icon-sm"></i>
+                  <h3 class="h6 fw-bold mb-0">Belgrano</h3>
+                </div>
+                <p class="tp-muted small mb-0">Av. Cabildo 2140 · Mar a Dom 12:00 a 00:00</p>
+              </div>
+
+              <div class="p-3 rounded-4 tp-soft-box">
+                <div class="d-flex align-items-center gap-2 mb-1">
+                  <i data-lucide="map-pin" class="text-danger tp-icon-sm"></i>
+                  <h3 class="h6 fw-bold mb-0">Palermo</h3>
+                </div>
+                <p class="tp-muted small mb-0">Gorriti 4890 · Todos los días 19:00 a 01:00</p>
+              </div>
+
+              <div class="p-3 rounded-4 tp-soft-box">
+                <div class="d-flex align-items-center gap-2 mb-1">
+                  <i data-lucide="truck" class="text-danger tp-icon-sm"></i>
+                  <h3 class="h6 fw-bold mb-0">Delivery propio</h3>
+                </div>
+                <p class="tp-muted small mb-0">Cajas térmicas ventiladas · Envío gratis desde $25.000</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="tp-footer py-4 text-light">
+      <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
+        <div class="d-flex align-items-center gap-2">
+          <img src="./assets/logo.png" alt="Logo TuttiPizzas" class="tp-nav-logo rounded-circle" />
+          <strong>TuttiPizzas</strong>
+          <span class="text-white-50 small">· Una fiesta de sabores</span>
+        </div>
+        <div class="small text-white-50 text-center">
+          Todos los derechos reservados · Solange Blanc
+        </div>
+        <div class="d-flex gap-3 small">
+          <a href="#inicio" class="link-light text-decoration-none">Inicio</a>
+          <a href="#nosotros" class="link-light text-decoration-none">Nosotros</a>
+          <a href="#carta" class="link-light text-decoration-none">Carta</a>
+          <a href="#eventos" class="link-light text-decoration-none">Eventos</a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Botón flotante de carrito en móvil -->
+    <button
+      type="button"
+      class="btn tp-btn-primary tp-fab-cart d-lg-none rounded-pill shadow-lg d-flex align-items-center gap-2 px-3 py-2"
+      data-bs-toggle="offcanvas"
+      data-bs-target="#cartOffcanvas"
+      aria-controls="cartOffcanvas"
+      aria-label="Abrir carrito"
+    >
+      <i data-lucide="shopping-bag" class="tp-icon-sm"></i>
+      <span class="small fw-semibold">Pedido</span>
+      <span id="fabCartBadge" class="badge rounded-pill bg-warning text-dark fw-bold">0</span>
+    </button>
+
+    <!-- Offcanvas Carrito -->
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="cartOffcanvas" aria-labelledby="cartOffcanvasLabel">
+      <div class="offcanvas-header border-bottom">
+        <h5 class="offcanvas-title fw-bold" id="cartOffcanvasLabel">Tu Pedido</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Cerrar"></button>
+      </div>
+      <div class="offcanvas-body d-flex flex-column">
+        <div id="cartItemsContainer" class="flex-grow-1 overflow-auto pe-1"></div>
+
+        <!-- Cupón de descuento -->
+        <div class="mt-3 pt-3 border-top">
+          <label for="couponInput" class="form-label small fw-semibold mb-1">
+            Código promocional <span class="text-muted">(probá: TUTTI10 o BIENVENIDO15)</span>
+          </label>
+          <div class="input-group input-group-sm mb-2">
+            <input
+              type="text"
+              id="couponInput"
+              class="form-control text-uppercase"
+              placeholder="Ingresá tu cupón"
+              maxlength="15"
+            />
+            <button type="button" id="applyCouponBtn" class="btn btn-outline-dark">Aplicar</button>
+          </div>
+          <div id="couponFeedback" class="small"></div>
+        </div>
+
+        <!-- Resumen de totales -->
+        <div class="mt-3 pt-3 border-top">
+          <div class="d-flex justify-content-between small mb-1">
+            <span class="text-muted">Subtotal</span>
+            <span id="cartSubtotal">$0</span>
+          </div>
+          <div class="d-flex justify-content-between small mb-1">
+            <span class="text-muted">Descuento</span>
+            <span id="cartDiscount" class="text-success">-$0</span>
+          </div>
+          <div class="d-flex justify-content-between small mb-2">
+            <span class="text-muted">Envío</span>
+            <span id="cartShipping">$0</span>
+          </div>
+          <div class="d-flex justify-content-between fw-bold fs-5 mb-3">
+            <span>Total</span>
+            <span id="cartTotal">$0</span>
+          </div>
+
+          <div class="d-grid gap-2">
+            <button type="button" id="checkoutBtn" class="btn tp-btn-primary rounded-pill fw-semibold" disabled>
+              Finalizar pedido
+            </button>
+            <button type="button" id="clearCartBtn" class="btn btn-outline-secondary btn-sm rounded-pill">
+              Vaciar carrito
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal de Cuenta (Login / Registro / Perfil editable + Historial) -->
+    <div class="modal fade" id="authModal" tabindex="-1" aria-labelledby="authModalLabel" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content rounded-4 border-0 shadow">
+          <div class="modal-header border-bottom-0 pb-0">
+            <h5 class="modal-title fw-bold" id="authModalLabel">Mi Cuenta TuttiPizzas</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+          </div>
+          <div class="modal-body p-4">
+            <div id="guestAuthView">
+              <ul class="nav nav-pills nav-fill mb-3 bg-light p-1 rounded-pill" role="tablist">
+                <li class="nav-item" role="presentation">
+                  <button
+                    class="nav-link active rounded-pill"
+                    id="login-tab"
+                    data-bs-toggle="pill"
+                    data-bs-target="#loginPane"
+                    type="button"
+                    role="tab"
+                  >
+                    Iniciar sesión
+                  </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                  <button
+                    class="nav-link rounded-pill"
+                    id="register-tab"
+                    data-bs-toggle="pill"
+                    data-bs-target="#registerPane"
+                    type="button"
+                    role="tab"
+                  >
+                    Crear cuenta
+                  </button>
+                </li>
+              </ul>
+
+              <div id="authAlert" class="alert d-none small py-2" role="alert"></div>
+
+              <div class="tab-content">
+                <div class="tab-pane fade show active" id="loginPane" role="tabpanel">
+                  <form id="loginForm" novalidate>
+                    <div class="mb-3">
+                      <label class="form-label small fw-semibold">Email</label>
+                      <input type="email" name="email" class="form-control" required placeholder="tu@email.com" />
+                    </div>
+                    <div class="mb-3">
+                      <label class="form-label small fw-semibold">Contraseña</label>
+                      <input type="password" name="password" class="form-control" required minlength="6" />
+                    </div>
+                    <button type="submit" class="btn tp-btn-primary w-100 rounded-pill fw-semibold">
+                      Entrar
+                    </button>
+                  </form>
+                </div>
+
+                <div class="tab-pane fade" id="registerPane" role="tabpanel">
+                  <form id="registerForm" novalidate>
+                    <div class="mb-2">
+                      <label class="form-label small fw-semibold">Nombre completo</label>
+                      <input
+                        type="text"
+                        name="name"
+                        class="form-control"
+                        required
+                        minlength="2"
+                        maxlength="50"
+                        placeholder="Ej. Solange Blanc"
+                      />
+                    </div>
+                    <div class="mb-2">
+                      <label class="form-label small fw-semibold">Email</label>
+                      <input type="email" name="email" class="form-control" required placeholder="tu@email.com" />
+                    </div>
+                    <div class="mb-2">
+                      <label class="form-label small fw-semibold">Dirección de entrega</label>
+                      <input
+                        type="text"
+                        name="address"
+                        class="form-control"
+                        required
+                        minlength="5"
+                        maxlength="80"
+                        placeholder="Calle y altura, CABA"
+                      />
+                    </div>
+                    <div class="mb-3">
+                      <label class="form-label small fw-semibold">Contraseña (mín. 6 caracteres)</label>
+                      <input type="password" name="password" class="form-control" required minlength="6" />
+                    </div>
+                    <button type="submit" class="btn tp-btn-primary w-100 rounded-pill fw-semibold">
+                      Registrarme
+                    </button>
+                  </form>
+                </div>
+              </div>
+            </div>
+
+            <div id="userProfileView" class="d-none">
+              <div class="p-3 rounded-3 bg-light mb-3">
+                <div class="d-flex justify-content-between align-items-start gap-2">
+                  <div>
+                    <h6 class="fw-bold mb-0" id="profileName"></h6>
+                    <small class="text-muted d-block" id="profileEmail"></small>
+                    <small class="text-muted d-block mt-1" id="profileAddress"></small>
+                  </div>
+                  <button type="button" id="toggleEditProfileBtn" class="btn btn-outline-dark btn-sm rounded-pill py-0 px-2">
+                    Editar
+                  </button>
+                </div>
+
+                <form id="editProfileForm" class="d-none mt-3 pt-3 border-top" novalidate>
+                  <div class="mb-2">
+                    <label class="form-label small fw-semibold mb-1">Nombre</label>
+                    <input type="text" id="editProfileName" class="form-control form-control-sm" required maxlength="50" />
+                  </div>
+                  <div class="mb-2">
+                    <label class="form-label small fw-semibold mb-1">Dirección de entrega</label>
+                    <input type="text" id="editProfileAddress" class="form-control form-control-sm" required maxlength="80" />
+                  </div>
+                  <div class="d-flex gap-2">
+                    <button type="submit" class="btn tp-btn-primary btn-sm rounded-pill px-3">Guardar</button>
+                    <button type="button" id="cancelEditProfileBtn" class="btn btn-light btn-sm rounded-pill px-3">Cancelar</button>
+                  </div>
+                </form>
+              </div>
+
+              <h6 class="fw-bold small text-uppercase text-muted mb-2">Mis pedidos recientes</h6>
+              <div id="orderHistoryList" class="mb-3 tp-order-history"></div>
+
+              <button type="button" id="logoutBtn" class="btn btn-outline-danger btn-sm w-100 rounded-pill">
+                Cerrar sesión
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal Checkout -->
+    <div class="modal fade" id="checkoutModal" tabindex="-1" aria-labelledby="checkoutModalLabel" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content rounded-4 border-0 shadow">
+          <div class="modal-header border-bottom-0 pb-0">
+            <h5 class="modal-title fw-bold" id="checkoutModalLabel">Confirmar entrega</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+          </div>
+          <div class="modal-body p-4">
+            <form id="checkoutForm" novalidate>
+              <div class="mb-3">
+                <label class="form-label small fw-semibold">Nombre quien recibe</label>
+                <input type="text" id="checkoutName" class="form-control" required maxlength="50" />
+              </div>
+              <div class="mb-3">
+                <label class="form-label small fw-semibold">Dirección de envío</label>
+                <input type="text" id="checkoutAddress" class="form-control" required maxlength="80" />
+              </div>
+              <div class="mb-3">
+                <label class="form-label small fw-semibold">Método de pago</label>
+                <select id="checkoutPayment" class="form-select" required>
+                  <option value="Mercado Pago / Transferencia">Mercado Pago / Transferencia</option>
+                  <option value="Tarjeta de débito / crédito">Tarjeta de débito / crédito</option>
+                  <option value="Efectivo contra entrega">Efectivo contra entrega</option>
+                </select>
+              </div>
+              <div class="mb-3">
+                <label class="form-label small fw-semibold">Notas para el repartidor (opcional)</label>
+                <input type="text" id="checkoutNotes" class="form-control" maxlength="100" placeholder="Timbre, piso..." />
+              </div>
+              <button type="submit" class="btn tp-btn-primary w-100 rounded-pill fw-semibold">
+                Confirmar y enviar pedido
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal de Confirmación Detallada del Pedido -->
+    <div class="modal fade" id="orderSuccessModal" tabindex="-1" aria-labelledby="orderSuccessLabel" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content rounded-4 border-0 shadow text-center">
+          <div class="modal-body p-4 p-sm-5">
+            <div class="tp-success-icon mx-auto mb-3">
+              <i data-lucide="check-circle-2"></i>
+            </div>
+            <span class="tp-eyebrow">¡Pedido confirmado!</span>
+            <h5 class="tp-display-font fw-bold fs-3 mt-1 mb-2" id="orderSuccessLabel">
+              Orden #<span id="successOrderId"></span>
+            </h5>
+            <p class="tp-muted small mb-3" id="successOrderSummary"></p>
+
+            <div class="p-3 rounded-3 bg-light text-start small mb-4">
+              <div class="d-flex justify-content-between mb-1">
+                <span class="text-muted">Entrega estimada:</span>
+                <strong>~35 minutos</strong>
+              </div>
+              <div class="d-flex justify-content-between mb-1">
+                <span class="text-muted">Dirección:</span>
+                <strong id="successOrderAddress"></strong>
+              </div>
+              <div class="d-flex justify-content-between mb-1">
+                <span class="text-muted">Pago:</span>
+                <strong id="successOrderPayment"></strong>
+              </div>
+              <div class="d-flex justify-content-between pt-2 border-top fw-bold">
+                <span>Total abonado:</span>
+                <span class="text-danger" id="successOrderTotal"></span>
+              </div>
+            </div>
+
+            <div class="d-grid gap-2">
+              <button
+                type="button"
+                class="btn tp-btn-primary rounded-pill fw-semibold"
+                data-bs-dismiss="modal"
+                data-bs-toggle="modal"
+                data-bs-target="#authModal"
+              >
+                Ver en mi historial
+              </button>
+              <button type="button" class="btn btn-outline-dark btn-sm rounded-pill" data-bs-dismiss="modal">
+                Seguir explorando
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast de notificaciones -->
+    <div class="toast-container position-fixed bottom-0 end-0 p-3">
+      <div id="appToast" class="toast align-items-center text-bg-dark border-0 rounded-3" role="status" aria-live="polite">
+        <div class="d-flex">
+          <div class="toast-body" id="appToastBody">Acción realizada</div>
+          <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Cerrar"></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bootstrap Bundle + Lucide Icons + Lógica -->
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+      crossorigin="anonymous"
+    ></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
